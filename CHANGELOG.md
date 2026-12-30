@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.5.4 - 2026-12-30
 
 * Relicensed from MIT to GPL-3.0-or-later.
 * `indices_pointing_to_alias` names the alias as the request index, so `update_aliases` and `reset` work for a user granted only the alias's indices.
