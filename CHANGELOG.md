@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Unreleased
 
 * Relicensed from MIT to GPL-3.0-or-later.
+* `indices_pointing_to_alias` names the alias as the request index, so `update_aliases` and `reset` work for a user granted only the alias's indices.
+* `reset_index` restores `number_of_replicas` and `refresh_interval` without closing and reopening the new index.
 
 ## 0.4.1
 * Fix `Esse::Index.settings_hash` clobbering nested per-index template values (e.g. `index.number_of_shards`) with flat top-level cluster-level globals (e.g. top-level `number_of_shards`). Both forms are now normalized to the nested form on each side before merging, so the per-index template's explicit value wins as expected.
