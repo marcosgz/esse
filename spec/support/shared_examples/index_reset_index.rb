@@ -54,6 +54,30 @@ RSpec.shared_examples 'index.reset_index' do
   end
 
   context 'with optimize and import options' do
+    it 'restores the settings without closing an index that defines analysis' do
+      es_client do |client, _conf, cluster|
+        analyzed_index = Class.new(GeosIndex) do
+          self.index_name = 'geos_index_analyzed'
+          settings do
+            {
+              index: { number_of_replicas: 0, refresh_interval: '5s' },
+              analysis: { analyzer: { folded: { type: 'custom', tokenizer: 'standard', filter: %w[lowercase asciifolding] } } },
+            }
+          end
+        end
+        full_name = analyzed_index.index_name(suffix: index_suffix)
+        allow(analyzed_index).to receive(:close).and_call_original
+
+        analyzed_index.reset_index(suffix: index_suffix, import: true, optimize: true)
+
+        expect(analyzed_index).not_to have_received(:close)
+
+        settings = client.indices.get_settings(index: full_name).dig(full_name, 'settings', 'index')
+        expect(settings.values_at('number_of_replicas', 'refresh_interval')).to eq(%w[0 5s])
+        expect(settings.dig('analysis', 'analyzer', 'folded', 'filter')).to eq(%w[lowercase asciifolding])
+      end
+    end
+
     it 'optimize index before import documents by disabling refresh_interval and setting number_of_replicas to 0' do
       es_client do |client, _conf, cluster|
         optm_index = Class.new(GeosIndex) do

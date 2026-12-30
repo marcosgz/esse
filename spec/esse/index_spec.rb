@@ -18,6 +18,8 @@ RSpec.describe Esse::Index do
     end
   end
 
+  after { reset_config! }
+
   describe '.cluster' do
     it 'allows overwrite elasticearch client from index model' do
       c = Class.new(Esse::Index)

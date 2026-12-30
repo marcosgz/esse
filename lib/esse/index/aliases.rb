@@ -14,9 +14,12 @@ module Esse
         []
       end
 
-      # Return list of real index names for the virtual index name(alias)
+      # Return list of real index names for the virtual index name(alias).
+      #
+      # The request names the alias as its index, so it is authorized against the
+      # alias's own indices instead of every index on the cluster.
       def indices_pointing_to_alias(**options)
-        cluster.api.aliases(**options, name: index_name).keys
+        cluster.api.aliases(**options, index: index_name, name: index_name).keys
       rescue Esse::Transport::NotFoundError
         []
       end
