@@ -96,6 +96,21 @@ bundle exec esse index create UsersIndex --alias
 | `--alias` | `false` | Also create the alias pointing at the index |
 | `--settings` | — | Override settings |
 
+### `esse index reindex <INDEX_CLASS>`
+
+Copy documents between concrete index suffixes using the reindex API.
+Unlike `reset`, this does not configure the destination or move aliases.
+Create the destination first if it needs specific mappings or settings.
+
+```bash
+bundle exec esse index reindex UsersIndex --from=old --to=new
+bundle exec esse index reindex UsersIndex PostsIndex --from=old --to=new --no-wait-for-completion
+```
+
+Both suffixes are required. By default the command waits for completion,
+polling every 30 seconds. Set `--wait-interval` to a positive number of whole
+seconds, or use `--no-wait-for-completion` to print the task IDs instead.
+
 ### `esse index delete <INDEX_CLASS>`
 
 ```bash

@@ -50,6 +50,16 @@ module Esse
         Reset.new(indices: index_classes, **opts).run
       end
 
+      desc 'reindex *INDEX_CLASSES', 'Copies documents between two index suffixes without changing aliases'
+      option :from, type: :string, required: true, desc: 'Source index suffix'
+      option :to, type: :string, required: true, desc: 'Destination index suffix'
+      option :wait_for_completion, type: :boolean, default: true, desc: 'Wait for the reindex task to complete'
+      option :wait_interval, type: :numeric, default: 30, desc: 'Seconds between task status checks'
+      def reindex(*index_classes)
+        require_relative 'index/reindex'
+        Reindex.new(indices: index_classes, **options.to_h.transform_keys(&:to_sym)).run
+      end
+
       desc 'create *INDEX_CLASSES', 'Creates indices for the given classes'
       long_desc <<-DESC
         Creates index and applies mapping and settings for the given classes.
